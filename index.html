@@ -211,14 +211,15 @@
         Platform digital pengelolaan layanan BK untuk mendukung perkembangan siswa secara holistik.
       </p>
 
+      <!-- Versi SD: panel siswa dihilangkan; tinggalkan Guru BK, Kepsek, Admin. -->
       <div class="mt-10 grid grid-cols-3 gap-4 text-center">
-        <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
-          <i class="ph-fill ph-users text-white/80 text-2xl mb-1 block"></i>
-          <p class="text-white/60 text-[10px] font-semibold uppercase tracking-wider">Siswa</p>
-        </div>
         <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
           <i class="ph-fill ph-chalkboard-teacher text-white/80 text-2xl mb-1 block"></i>
           <p class="text-white/60 text-[10px] font-semibold uppercase tracking-wider">Guru BK</p>
+        </div>
+        <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
+          <i class="ph-fill ph-graduation-cap text-white/80 text-2xl mb-1 block"></i>
+          <p class="text-white/60 text-[10px] font-semibold uppercase tracking-wider">Kepsek</p>
         </div>
         <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
           <i class="ph-fill ph-shield-check text-white/80 text-2xl mb-1 block"></i>
@@ -812,8 +813,8 @@
         <a href="#" onclick="switchBKMenu('dashboard')" data-menu="dashboard" class="bk-nav-link flex items-center gap-3 px-4 py-2.5 bg-[#00467A] text-white font-bold rounded-xl transition border border-transparent">
           <i class="ph ph-squares-four text-xl"></i> Dashboard
         </a>
-        <a href="#" onclick="switchBKMenu('database'); renderGuruDatabase();" data-menu="database" class="bk-nav-link flex items-center gap-3 px-4 py-2.5 text-blue-100 hover:bg-[#00467A]/50 font-medium rounded-xl transition border border-transparent">
-          <i class="ph ph-database text-xl"></i> Database Siswa
+        <a href="#" onclick="switchBKMenu('database-siswa'); loadDatabaseSiswa();" data-menu="database-siswa" class="bk-nav-link flex items-center gap-3 px-4 py-2.5 text-blue-100 hover:bg-[#00467A]/50 font-medium rounded-xl transition border border-transparent">
+          <i class="ph ph-student text-xl"></i> Database Siswa
         </a>
 
         <p class="kepsek-hide text-[10px] font-bold uppercase tracking-wider text-blue-300 px-3 mb-1 mt-3">Layanan</p>
@@ -885,10 +886,7 @@
         <a href="#" onclick="switchBKMenu('evadir'); loadEvadirBK();" data-menu="evadir" class="bk-nav-link flex items-center gap-3 px-4 py-2.5 text-blue-100 hover:bg-[#00467A]/50 font-medium rounded-xl transition border border-transparent">
           <i class="ph ph-clipboard-check text-xl"></i> EVADIR Tahunan
         </a>
-        <!-- Versi SD: menu Sebaran Alumni dihilangkan. -->
-        <a href="#" onclick="switchBKMenu('database-siswa'); loadDatabaseSiswa();" data-menu="database-siswa" class="bk-nav-link flex items-center gap-3 px-4 py-2.5 text-blue-100 hover:bg-[#00467A]/50 font-medium rounded-xl transition border border-transparent">
-          <i class="ph ph-student text-xl"></i> Database Siswa
-        </a>
+        <!-- Versi SD: menu Sebaran Alumni dihilangkan. Database Siswa sudah ada di bagian Beranda. -->
 
         <p class="kepsek-hide text-[10px] font-bold uppercase tracking-wider text-blue-300 px-3 mb-1 mt-3">Lainnya</p>
         <a href="#" onclick="switchBKMenu('developer')" data-menu="developer" class="kepsek-hide bk-nav-link flex items-center gap-3 px-4 py-2.5 text-blue-100 hover:bg-[#00467A]/50 font-medium rounded-xl transition border border-transparent">
@@ -1051,60 +1049,8 @@
           </div>
         </div>
 
-        <!-- DATABASE SISWA -->
-        <div id="bk-content-database" class="bk-content-section hidden transition-opacity duration-300">
-          <div class="flex justify-between items-center mb-6">
-            <h3 class="text-2xl font-bold text-gray-800">Database Siswa</h3>
-          </div>
-          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden min-h-[400px]">
-            <div class="p-5 border-b border-gray-100 flex flex-wrap gap-3 justify-between items-end bg-gray-50/50">
-              <div class="flex flex-wrap gap-3 items-end">
-                <div class="relative min-w-[250px]">
-                  <label class="block text-xs font-semibold text-gray-500 mb-1">Cari</label>
-                  <i class="ph ph-magnifying-glass absolute left-4 top-9 text-gray-400"></i>
-                  <input type="text" id="guru-search-siswa" oninput="renderGuruDatabase()" class="w-full pl-11 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl focus:border-[#005A9C] focus:ring-2 focus:ring-blue-200 outline-none transition text-sm" placeholder="NIS / Nama / Email...">
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-gray-500 mb-1">Kelas</label>
-                  <select id="guru-filter-kelas" onchange="renderGuruDatabase()" class="px-3 py-2.5 bg-white border border-gray-200 rounded-xl focus:border-[#005A9C] focus:ring-2 focus:ring-blue-200 outline-none text-sm">
-                    <option value="">Semua Kelas</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-gray-500 mb-1">Urutkan</label>
-                  <select id="guru-sort" onchange="renderGuruDatabase()" class="px-3 py-2.5 bg-white border border-gray-200 rounded-xl outline-none text-sm">
-                    <option value="nama-asc">Nama A→Z</option>
-                    <option value="nama-desc">Nama Z→A</option>
-                    <option value="username-asc">NIS A→Z</option>
-                    <option value="username-desc">NIS Z→A</option>
-                    <option value="kelas-asc">Kelas A→Z</option>
-                  </select>
-                </div>
-                <button onclick="resetFilterGuruDatabase()" class="px-3 py-2.5 bg-gray-100 hover:bg-gray-200 rounded-xl text-sm">Reset</button>
-              </div>
-              <div id="guru-database-info" class="text-xs text-gray-500"></div>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse bg-white">
-                <thead>
-                  <tr class="bg-white text-gray-500 text-xs uppercase tracking-wider border-b border-gray-200">
-                    <th class="p-4 font-bold w-16 text-center">No</th>
-                    <th class="p-4 font-bold">NIS/Username</th>
-                    <th class="p-4 font-bold">Nama Lengkap</th>
-                    <th class="p-4 font-bold">Kelas</th>
-                    <th class="p-4 font-bold text-center">Profil</th>
-                  </tr>
-                </thead>
-                <tbody id="tabel-guru-database" class="text-sm text-gray-700 divide-y divide-gray-100">
-                  <tr><td colspan="5" class="p-6 text-center text-gray-500">Memuat data siswa...</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="p-4 border-t border-gray-100 flex justify-between bg-gray-50/30 text-xs text-gray-500">
-              <span>*Hanya Administrator yang dapat menambah, mengedit, atau menghapus data master siswa.</span>
-            </div>
-          </div>
-        </div>
+        <!-- DATABASE SISWA versi lama (read-only via Users) DIHAPUS — diganti
+             oleh bk-content-database-siswa di bawah yang membaca sheet Siswa. -->
 
         <!-- KONSELING INDIVIDU -->
 <div id="bk-content-individu" class="bk-content-section hidden transition-opacity duration-300">
